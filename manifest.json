@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Chatterbox TTS Reader",
+  "version": "1.0.0",
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.tsx"]
+    }
+  ],
+  "options_page": "src/options.html",
+  "commands": {
+    "read_selected_text": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Read highlighted text with AI"
+    }
+  }
+}
