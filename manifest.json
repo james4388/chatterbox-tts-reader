@@ -2,6 +2,11 @@
   "manifest_version": 3,
   "name": "Chatterbox TTS Reader",
   "version": "1.0.0",
+  "icons": {
+    "16": "public/icon.png",
+    "48": "public/icon.png",
+    "128": "public/icon.png"
+  },
   "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
   "background": {
     "service_worker": "src/background.ts",
