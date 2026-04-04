@@ -1,73 +1,72 @@
-# React + TypeScript + Vite
+# Chatterbox TTS Reader 🗣️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Chatterbox TTS Reader is a powerful, AI-driven Chrome Extension designed to turn any web article or text selection into a seamless, high-quality audio experience. It utilizes advanced Text-to-Speech (TTS) models while prioritizing low latency and smooth playback through built-in caching and intelligent text streaming mechanisms.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+*   **Context Menu Integration**: Effortlessly read any text on the web. Just select the text, right-click, and choose **Read with AI**.
+*   **Sleek Floating Player**: Enjoy a non-intrusive, beautifully crafted dark-mode reading UI with essential controls (Play/Pause, Previous, Next, Stop).
+*   **Streaming & Caching Engine**: Custom audio engine with intelligent streaming support. It prefetches upcoming audio chunks to ensure gapless playback and caches recent ones for instant replay.
+*   **Advanced Text Chunking**: Define max paragraph lengths to intelligently segment text and avoid TTS API limits or timeouts.
+*   **Highly Customizable API**: Easily point the extension to any OpenAI-compatible TTS endpoint (supports local endpoints like `127.0.0.1:4123`). Select your preferred models and voices (e.g., `tts-1`, `alloy`).
 
-## React Compiler
+## 📸 Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Read seamlessly with Context Menus
+Select any text on a webpage, simply right click, and click `Read with AI`.
+![Context Menu Integration](./docs/context-menu.png)
 
-## Expanding the ESLint configuration
+### 2. Sleek Floating Reader UI
+A minimal and dynamic reading interface keeps you focused on your content. The reader offers intuitive navigation and highlights playback progress.
+![Reading UI](./docs/reading-ui.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 3. Highly Customizable Settings
+Configure your very own TTS API endpoint, adjust voice models, text chunk sizes, and audio prefetching behavior to suit your needs.
+![Chatterbox Settings](./docs/settings.png)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Installation & Development Setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+This project uses React, TypeScript, and Vite to build the Chrome Extension.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Prerequisites
+*   Node.js (v18+)
+*   npm or yarn or pnpm
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/your-username/chatterbox-tts-reader.git
+    cd chatterbox-tts-reader
+    ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+
+3.  **Build the extension:**
+    ```bash
+    npm run build
+    ```
+    *This will compile the project and generate the extension files in the `dist/` directory.*
+
+4.  **Load the extension into Chrome:**
+    *   Open Google Chrome and navigate to `chrome://extensions/`.
+    *   Enable **Developer mode** (toggle in the top right corner).
+    *   Click on **Load unpacked** and select the `/dist` folder inside this project's directory.
+
+## ⚙️ Configuration
+
+Before fully utilizing the extension, ensure you configure your API settings:
+1.  Click the Chatterbox TTS Reader extension icon within Chrome to open the **Options page**.
+2.  Provide your **API Endpoint** (e.g., `https://api.openai.com/v1/audio/speech` or a local equivalent).
+3.  Enter your **API Key**.
+4.  Configure your **Model** (default `tts-1`) and **Voice** (default: `alloy`).
+5.  Adjust **Reading Preferences** like chunk counts and max paragraph length.
+
+## 🛠️ Technology Stack
+*   **Framework**: [React](https://reactjs.org/)
+*   **Build Tool**: [Vite](https://vitejs.dev/)
+*   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/)
