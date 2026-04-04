@@ -8,7 +8,7 @@ Chatterbox TTS Reader is a powerful, AI-driven Chrome Extension designed to turn
 *   **Sleek Floating Player**: Enjoy a non-intrusive, beautifully crafted dark-mode reading UI with essential controls (Play/Pause, Previous, Next, Stop).
 *   **Streaming & Caching Engine**: Custom audio engine with intelligent streaming support. It prefetches upcoming audio chunks to ensure gapless playback and caches recent ones for instant replay.
 *   **Advanced Text Chunking**: Define max paragraph lengths to intelligently segment text and avoid TTS API limits or timeouts.
-*   **Highly Customizable API**: Easily point the extension to any OpenAI-compatible TTS endpoint (supports local endpoints like `127.0.0.1:4123`). Select your preferred models and voices (e.g., `tts-1`, `alloy`).
+*   **Highly Customizable API**: Easily point the extension to any OpenAI-compatible TTS endpoint (supports local endpoints like `127.0.0.1:4123`). This app is perfectly compatible out-of-the-box with the [chatterbox-tts-api](https://github.com/travisvn/chatterbox-tts-api). Select your preferred models and voices (e.g., `tts-1`, `alloy`).
 
 ## 📸 Screenshots
 
@@ -70,3 +70,8 @@ Before fully utilizing the extension, ensure you configure your API settings:
 *   **Build Tool**: [Vite](https://vitejs.dev/)
 *   **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 *   **Language**: [TypeScript](https://www.typescriptlang.org/)
+
+---
+<div align="center">
+  <i>Built with ❤️ by Gemini</i>
+</div>
